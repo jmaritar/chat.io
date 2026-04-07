@@ -12,9 +12,10 @@ function showMenu() {
   console.log("=====================================");
   console.log("   🚀 MULTI-HERRAMIENTA CLI 🚀");
   console.log("=====================================");
-  console.log("1. Entrar al Chat P2P");
-  console.log("2. Jugar Piedra, Papel o Tijera");
-  console.log("3. Salir");
+  console.log("1. Entrar al Chat P2P (Red Local/UDP)");
+  console.log("2. Entrar al Chat Global (Cloudflare/WS)");
+  console.log("3. Jugar Piedra, Papel o Tijera (Local)");
+  console.log("4. Salir");
   console.log("=====================================");
   
   rl.question("Elige una opción: ", (opcion) => {
@@ -23,19 +24,22 @@ function showMenu() {
     
     switch(choice) {
       case "1":
-        startChat(showMenu);
+        startChat(showMenu, "udp");
         break;
       case "2":
-        startRPS(showMenu);
+        startChat(showMenu, "cloud");
         break;
       case "3":
+        startRPS(showMenu);
+        break;
+      case "4":
         console.log("👋 ¡Hasta luego!");
         process.exit(0);
         break;
       default:
         console.log("❌ Opción inválida.");
         setTimeout(showMenu, 1000);
-        break; // retry
+        break;
     }
   });
 }
